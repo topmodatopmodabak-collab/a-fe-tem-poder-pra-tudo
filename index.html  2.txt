@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ESTRUTURA PRONTA PARA INDEXAÇÃO NA PLAY STORE E GOOGLE -->
+    <meta name="description" content="Aplicativo oficial da Igreja - Avisos, Calendário, Pedidos de Oração, Dízimos e Ofertas">
+    <meta name="theme-color" content="#1a237e">
+    <title>Aplicativo da Igreja</title>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #f5f7fa; color: #333; padding-bottom: 80px; }
+
+        /* CABEÇALHO */
+        .cabecalho { background: #1a237e; color: white; padding: 18px; text-align: center; font-size: 20px; font-weight: bold; }
+
+        /* MENU PRINCIPAL */
+        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 15px; }
+        .item-menu { background: white; border-radius: 12px; padding: 20px 10px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); cursor: pointer; transition: 0.2s; }
+        .item-menu:hover { background: #e8eaf6; transform: translateY(-2px); }
+        .item-menu .icone { font-size: 35px; margin-bottom: 8px; }
+        .item-menu .texto { font-size: 16px; font-weight: 500; color: #1a237e; }
+
+        /* TELAS DE CONTEÚDO */
+        .tela { display: none; padding: 18px; }
+        .tela.ativa { display: block; }
+        .voltar { color: #1a237e; font-weight: bold; margin-bottom: 15px; cursor: pointer; display: flex; align-items: center; }
+        .caixa { background: white; border-radius: 10px; padding: 15px; margin-bottom: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
+        .caixa h3 { color: #1a237e; margin-bottom: 8px; }
+
+        /* DÍZIMO E OFERTA */
+        .pix-codigo { background: #f3e5f5; padding: 12px; border-radius: 8px; font-family: monospace; font-size: 12px; word-break: break-all; margin: 10px 0; }
+        .botao { background: #1a237e; color: white; border: none; padding: 12px; width: 100%; border-radius: 8px; font-size: 16px; margin: 8px 0; cursor: pointer; }
+        .botao.verde { background: #2e7d32; }
+
+        /* RODAPÉ FIXO */
+        .rodape { position: fixed; bottom: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid #ddd; }
+        .item-rodape { text-align: center; font-size: 12px; color: #666; cursor: pointer; }
+        .item-rodape.ativo { color: #1a237e; font-weight: bold; }
+        .item-rodape .icone-rodape { font-size: 20px; display: block; }
+    </style>
+</head>
+<body>
+
+<!-- CABEÇALHO -->
+<div class="cabecalho">Igreja [COLOQUE O NOME AQUI]</div>
+
+<!-- TELA INICIAL / MENU -->
+<div id="tela-inicial" class="tela ativa">
+    <div class="menu-grid">
+        <div class="item-menu" onclick="abrirTela('avisos')">
+            <div class="icone">📢</div>
+            <div class="texto">Avisos</div>
+        </div>
+        <div class="item-menu" onclick="abrirTela('calendario')">
+            <div class="icone">📅</div>
+            <div class="texto">Calendário</div>
+        </div>
+        <div class="item-menu" onclick="abrirTela('bibl ia')">
+            <div class="icone">📖</div>
+            <div class="texto">Bíblia</div>
+        </div>
+        <div class="item-menu" onclick="abrirTela('oracao')">
+            <div class="icone">🙏</div>
+            <div class="texto">Oração</div>
+        </div>
+        <div class="item-menu" onclick="abrirTela('dizimo')">
+            <div class="icone">💳</div>
+            <div class="texto">Dízimo & Oferta</div>
+        </div>
+        <div class="item-menu" onclick="abrirTela('contato')">
+            <div class="icone">📍</div>
+            <div class="texto">Contato</div>
+        </div>
+    </div>
+</div>
+
+<!-- TELA: AVISOS -->
+<div id="avisos" class="tela">
+    <div class="voltar" onclick="voltar()">← Voltar</div>
+    <h2>Avisos Importantes</h2>
+    <div class="caixa">
+        <h3>Culto de Domingo</h3>
+        <p>Horário: 18h. Contamos com a sua presença!</p>
+    </div>
+    <div class="caixa">
+        <h3>Reunião de Oração</h3>
+        <p>Toda terça-feira às 19h.</p>
+    </div>
+</div>
+
+<!-- TELA: CALENDÁRIO -->
+<div id="calendario" class="tela">
+    <div class="voltar" onclick="voltar()">← Voltar</div>
+    <h2>Agenda da Igreja</h2>
+    <div class="caixa">
+        <h3>Domingo</h3>
+        <p>10h - Escola Bíblica<br>18h - Culto Público</p>
+    </div>
+    <div class="caixa">
+        <h3>Terça-feira</h3>
+        <p>19h - Reunião de Oração</p>
+    </div>
+    <div class="caixa">
+        <h3>Quinta-feira</h3>
+        <p>19h - Estudo Bíblico</p>
+    </div>
+</div>
+
+<!-- TELA: BÍBLIA -->
+<div id="biblia" class="tela">
+    <div class="voltar" onclick="voltar()">← Voltar</div>
+    <h2>Palavra do Dia</h2>
+    <div class="caixa">
+        <p style="font-style: italic; font-size: 18px;">"Porque eu bem sei os pensamentos que tenho a vosso respeito, diz o Senhor; pensamentos de paz, e não de mal, para vos dar o fim que esperais."</p>
+        <p style="text-align: right; margin-top: 10px;">Jeremias 29:11</p>
+    </div>
+</div>
+
+<!-- TELA: PEDIDO DE ORAÇÃO -->
+<div id="oracao" class="tela">
+    <div class="voltar" onclick="voltar()">← Voltar</div>
+    <h2>Pedido de Oração</h2>
+    <div class="caixa">
+        <p>Envie seu pedido que estaremos orando por você:</p>
+        <button class="botao verde" onclick="window.location.href='https://wa.me/5571999999999?text=Olá! Preciso de oração por:'">Enviar via WhatsApp</button>
+    </div>
+</div>
+
+<!-- TELA: DÍZIMO E OFERTA -->
+<div id="dizimo" class="tela">
+    <div class="voltar" onclick="voltar()">← Voltar</div>
+    <h2>Dízimos e Ofertas</h2>
+    
+    <div class="caixa">
+        <h3>💠 Dízimo</h3>
+        <p>Devolução do que pertence ao Senhor.</p>
+    </div>
+
+    <div class="caixa">
+        <h3>✝️ Oferta</h3>
+        <p>Contribuição voluntária para a obra da igreja.</p>
+    </div>
+
+    <div class="caixa">
+        <h3>Chave PIX da Igreja</h3>
+        <div class="pix-codigo" id="chave-pix">CNPJ: 00.000.000/0001-00 | Igreja Exemplo</div>
+        <button class="botao" onclick="copiarPix()">📋 Copiar Chave PIX</button>
+        <p style="font-size:13px; color:#555; margin-top:5px;">Ao pagar, coloque seu nome no comprovante.</p>
+    </div>
+
+    <div class="caixa">
+        <h3>Outras Formas</h3>
+        <p>Transferência Bancária:<br>Banco 000 | Agência 0000-0 | C/C 00000-0</p>
+    </div>
+</div>
+
+<!-- TELA: CONTATO -->
+<div id="contato" class="tela">
+    <div class="voltar" onclick="voltar()">← Voltar</div>
+    <h2>Fale Conosco</h2>
+    <div class="caixa">
+        <p>📍 Endereço: Rua Exemplo, 123 - Bairro, Salvador - BA</p>
+        <p>📞 Telefone: (71) 99999-9999</p>
+        <p>📧 E-mail: contato@igreja.com.br</p>
+    </div>
+    <button class="botao verde" onclick="window.location.href='https://wa.me/5571999999999'">Falar no WhatsApp</button>
+</div>
+
+<!-- RODAPÉ DE NAVEGAÇÃO -->
+<div class="rodape">
+    <div class="item-rodape ativo" onclick="abrirTela('inicial')">
+        <span class="icone-rodape">🏠</span>Início
+    </div>
+    <div class="item-rodape" onclick="abrirTela('avisos')">
+        <span class="icone-rodape">📢</span>Avisos
+    </div>
+    <div class="item-rodape" onclick="abrirTela('dizimo')">
+        <span class="icone-rodape">💳</span>Contribua
+    </div>
+    <div class="item-rodape" onclick="abrirTela('contato')">
+        <span class="icone-rodape">📍</span>Contato
+    </div>
+</div>
+
+<script>
+// FUNÇÃO PARA ABRIR TELAS
+function abrirTela(nome) {
+    document.querySelectorAll('.tela').forEach(t => t.classList.remove('ativa'));
+    if(nome == 'inicial') document.getElementById('tela-inicial').classList.add('ativa');
+    else document.getElementById(nome).classList.add('ativa');
+    atualizarRodape(nome);
+}
+
+// FUNÇÃO VOLTAR PARA INÍCIO
+function voltar() {
+    abrirTela('inicial');
+}
+
+// DESTACAR ITEM DO RODAPÉ
+function atualizarRodape(tela) {
+    document.querySelectorAll('.item-rodape').forEach(i => i.classList.remove('ativo'));
+}
+
+// COPIAR CHAVE PIX
+function copiarPix() {
+    const texto = document.getElementById('chave-pix').innerText;
+    navigator.clipboard.writeText(texto).then(() => {
+        alert('✅ Chave PIX copiada com sucesso!');
+    });
+}
+</script>
+
+</body>
+</html>
